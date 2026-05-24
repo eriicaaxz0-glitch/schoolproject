@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3b2a1a" />
+
+  <title>نغمه‌های قطار شرق | گروه کتاب‌خوانی</title>
+  <meta name="description" content="سایت گروه کتاب‌خوانی نغمه‌های قطار شرق – معرفی کتاب قتل در قطار سریع‌السیر شرق، نویسنده و بخش تعاملی سرنخ‌ها." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Cormorant+Garamond:wght@500;600&family=Vazirmatn:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #f4ead3;         /* کاغذ قدیمی */
+      --bg2:#efe1bf;
+      --paper:#f7f0dc;
+      --ink:#2b1c12;        /* جوهر تیره */
+      --muted:#5a4331;
+      --accent:#6a1f2a;     /* زرشکی تیره */
+      --accent2:#8b6b2e;    /* طلایی */
+      --shadow: rgba(20, 12, 8, 0.18);
+      --card: rgba(255,255,255,0.35);
+      --border: rgba(43, 28, 18, 0.18);
+      --radius: 18px;
+      --radius2: 26px;
+
+      --serif: "Playfair Display","Cormorant Garamond", serif;
+      --body: "Vazirmatn", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+
+      --container: 1080px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ height:100%; }
+    body{
+      margin:0;
+      font-family: var(--body);
+      color: var(--ink);
+      background:
+        radial-gradient(900px 500px at 15% 5%, rgba(139,107,46,0.22), transparent 55%),
+        radial-gradient(800px 450px at 85% 12%, rgba(106,31,42,0.14), transparent 52%),
+        linear-gradient(180deg, var(--bg), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    /* Paper texture via gradients (no images) */
+    .texture{
+      position: fixed;
+      inset: 0;
+      pointer-events:none;
+      z-index: -1;
+      background:
+        repeating-linear-gradient( 0deg, rgba(60,35,20,0.04) 0px, rgba(60,35,20,0.04) 1px, transparent 2px, transparent 6px),
+        repeating-linear-gradient(90deg, rgba(60,35,20,0.03) 0px, rgba(60,35,20,0.03) 1px, transparent 2px, transparent 7px);
+      mix-blend-mode: multiply;
+      opacity: 0.45;
+      transform: translateZ(0);
+    }
+
+    /* Subtle vignette */
+    .vignette{
+      position: fixed;
+      inset:-40px;
+      pointer-events:none;
+      z-index:-1;
+      background:
+        radial-gradient(closest-side at 50% 40%, transparent 0%, rgba(20,12,8,0.18) 85%, rgba(20,12,8,0.28) 100%);
+      opacity: 0.8;
+    }
+
+    /* Page layout */
+    .container{
+      width: min(var(--container), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(244,234,211,0.86), rgba(244,234,211,0.45));
+      border-bottom: 1px solid rgba(43,28,18,0.10);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      min-width: 220px;
+    }
+
+    .brand-mark{
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background:
+        radial-gradient(14px 12px at 30% 30%, rgba(255,255,255,0.55), transparent 60%),
+        linear-gradient(135deg, rgba(139,107,46,0.65), rgba(106,31,42,0.55));
+      border: 1px solid rgba(43,28,18,0.20);
+      box-shadow: 0 10px 30px var(--shadow);
+      position: relative;
+      overflow:hidden;
+    }
+    .brand-mark::before{
+      content:"";
+      position:absolute;
+      inset:-10px;
+      background:
+        repeating-linear-gradient(60deg, rgba(255,255,255,0.35) 0px, rgba(255,255,255,0.35) 1px, transparent 1px, transparent 7px);
+      opacity:0.18;
+      transform: rotate(-10deg);
+    }
+    .brand-title{
+      line-height:1.1;
+    }
+    .brand-title .name{
+      font-family: var(--serif);
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      font-size: 16px;
+    }
+    .brand-title .school{
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    nav ul{
+      list-style:none;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      padding:0;
+      margin:0;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-link{
+      text-decoration:none;
+      color: var(--ink);
+      font-size: 13px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease;
+      background: rgba(255,255,255,0.18);
+    }
+    .nav-link:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.30);
+      border-color: rgba(43,28,18,0.14);
+    }
+
+    /* Hero */
+    .hero{
+      padding: 26px 0 8px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: stretch;
+      padding: 18px 0 10px;
+    }
+
+    @media (max-width: 900px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .brand{ min-width: auto; }
+      nav ul{ justify-content:flex-start; }
+    }
+
+    .hero-card{
+      border-radius: var(--radius2);
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0.22));
+      box-shadow: 0 22px 70px var(--shadow);
+      overflow:hidden;
+      position: relative;
+      padding: 22px;
+      animation: fadeUp .7s ease both;
+    }
+
+    .hero-card::after{
+      content:"";
+      position:absolute;
+      inset: -3px; /* Expanded slightly for a subtle glow */
+      background:
+        radial-gradient(500px 220px at 20% 0%, rgba(139,107,46,0.25), transparent 55%),
+        radial-gradient(420px 260px at 85% 15%, rgba(106,31,42,0.20), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,0.10), transparent);
+      pointer-events:none;
+    }
+
+    @keyframes fadeUp{
+      from{ opacity:0; transform: translateY(10px); }
+      to{ opacity:1; transform: translateY(0); }
+    }
+
+    .hero-title{
+      position: relative;
+      z-index: 2;
+    }
+
+    .kicker{
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.22);
+      border: 1px dashed rgba(43,28,18,0.22);
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .icon{
+      width: 22px;
+      height: 22px;
+      display:inline-grid;
+      place-items:center;
+      border-radius: 8px;
+      background: rgba(106,31,42,0.10);
+      border: 1px solid rgba(106,31,42,0.18);
+      color: var(--accent);
+    }
+
+    .hero-title h1{
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(26px, 3.4vw, 44px);
+      letter-spacing: 0.4px;
+      line-height: 1.15;
+      position: relative;
+      z-index:2;
+    }
+    .hero-title .tagline{
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+      max-width: 62ch;
+      position: relative;
+      z-index:2;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+      position: relative;
+      z-index:2;
+    }
+
+    .btn{
+      cursor:pointer;
+      border: 1px solid rgba(43,28,18,0.18);
+      background: rgba(255,255,255,0.22);
+      color: var(--ink);
+      padding: 11px 14px;
+      border-radius: 14px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      font-size: 14px;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.32);
+      border-color: rgba(43,28,18,0.26);
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, rgba(106,31,42,0.22), rgba(139,107,46,0.18));
+      border-color: rgba(106,31,42,0.25);
+    }
+
+    /* Decorative “classic header” without images */
+    .header-ornament{
+      border-radius: var(--radius2);
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.34), rgba(255,255,255,0.18));
+      box-shadow: 0 22px 70px var(--shadow);
+      padding: 18px;
+      position: relative;
+      overflow:hidden;
+      animation: fadeUp .8s ease both;
+      animation-delay: .05s;
+    }
+
+    .ornament-title{
+      font-family: var(--serif);
+      font-weight: 700;
+      margin: 0 0 8px;
+      letter-spacing:0.3px;
+    }
+
+    .ornament-sub{
+      margin: 0 0 16px;
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .ornament-scene{
+      border-radius: 20px;
+      border: 1px dashed rgba(43,28,18,0.22);
+      background:
+        radial-gradient(220px 120px at 20% 20%, rgba(255,255,255,0.35), transparent 60%),
+        linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.05));
+      min-height: 208px;
+      position: relative;
+      overflow:hidden;
+    }
+
+    /* Lamp light */
+    .lamp{
+      position:absolute;
+      left: 14%;
+      top: 18px;
+      width: 170px;
+      height: 170px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,208,120,0.55), rgba(255,208,120,0.18) 40%, transparent 70%);
+      filter: blur(1px);
+      opacity: .9;
+      animation: pulse 3.2s ease-in-out infinite;
+    }
+    @keyframes pulse{
+      0%,100%{ transform: scale(1); opacity: .85; }
+      50%{ transform: scale(1.03); opacity: 1; }
+    }
+
+    /* Train silhouette (stylized) */
+    .train{
+      position:absolute;
+      left: -20px;
+      bottom: 18px;
+      width: 120%;
+      height: 90px;
+      opacity: .95;
+    }
+    .train svg{ width:100%; height:100%; }
+
+    /* Steam lines */
+    .steam{
+      position:absolute;
+      right: 10%;
+      top: 10px;
+      width: 120px;
+      height: 120px;
+      opacity:.35;
+    }
+    .steam svg{ width:100%; height:100%; }
+
+    /* Sections */
+    main{
+      padding: 18px 0 40px;
+    }
+
+    .section{
+      margin-top: 16px;
+      scroll-margin-top: 90px;
+    }
+
+    .section-card{
+      border-radius: var(--radius2);
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,0.36), rgba(255,255,255,0.18));
+      box-shadow: 0 22px 70px var(--shadow);
+      padding: 18px;
+      position: relative;
+      overflow:hidden;
+    }
+
+    .section-card::before{
+      content:"";
+      position:absolute;
+      inset: -3px;
+      background:
+        radial-gradient(450px 180px at 80% 0%, rgba(106,31,42,0.14), transparent 60%),
+        radial-gradient(380px 190px at 10% 0%, rgba(139,107,46,0.16), transparent 60%);
+      pointer-events:none;
+    }
+
+    .section-head{
+      position: relative;
+      z-index: 2;
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(43,28,18,0.10);
+    }
+
+    .section-head h2{
+      margin:0;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing:0.3px;
+    }
+    .section-head p{
+      margin:6px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 54ch;
+    }
+
+    .badge{
+      flex: 0 0 auto;
+      border-radius: 16px;
+      padding: 10px 12px;
+      border: 1px solid rgba(43,28,18,0.16);
+      background: rgba(255,255,255,0.22);
+      font-size: 13px;
+      color: var(--muted);
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+    .badge strong{
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 14px;
+    }
+
+    .grid-2{
+      position: relative;
+      z-index:2;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items:start;
+    }
+    @media (max-width: 900px){
+      .grid-2{ grid-template-columns: 1fr; }
+    }
+
+    .paper-note{
+      border-radius: 20px;
+      border: 1px dashed rgba(43,28,18,0.24);
+      background: rgba(255,255,255,0.18);
+      padding: 14px;
+    }
+    .paper-note h3{
+      margin:0 0 8px;
+      font-family: var(--serif);
+      font-size: 18px;
+    }
+    .paper-note ul{
+      margin: 10px 0 0;
+      padding: 0 18px 0 0;
+      color: var(--muted);
+      line-height: 1.95;
+      font-size: 14px;
+    }
+    .paper-note p{
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.95;
+      font-size: 14px;
+    }
+
+    .list{
+      margin: 0;
+      padding: 0;
+      list-style:none;
+      display:grid;
+      gap: 10px;
+      color: var(--muted);
+      line-height: 1.95;
+      font-size: 14px;
+    }
+
+    .list li{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(43,28,18,0.10);
+      background: rgba(255,255,255,0.14);
+    }
+    .dot{
+      width: 22px;
+      height: 22px;
+      border-radius: 10px;
+      display:grid;
+      place-items:center;
+      border: 1px solid rgba(43,28,18,0.16);
+      background: rgba(139,107,46,0.12);
+      color: var(--accent2);
+      flex: 0 0 auto;
+      margin-top: 2px;
+    }
+
+    /* Interactive / Mystery */
+    .mystery-wrap{
+      position: relative;
+      z-index:2;
+      display:grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 14px;
+      align-items:start;
+    }
+    @media (max-width: 900px){
+      .mystery-wrap{ grid-template-columns: 1fr; }
+    }
+
+    .clue-box{
+      border-radius: 22px;
+      border: 1px solid rgba(43,28,18,0.16);
+      background: rgba(255,255,255,0.18);
+      padding: 14px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    .clue-top{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .clue-top h3{
+      margin:0;
+      font-family: var(--serif);
+      font-size: 18px;
+    }
+    .hint{
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+      margin: 0;
+    }
+
+    .clue-question{
+      margin-top: 10px;
+      color: var(--muted);
+      line-height: 2.0;
+      font-size: 14px;
+    }
+
+    .clue-chips{
+      margin-top: 12px;
+      display:flex;
+      flex-wrap:wrap;
+      gap: 8px;
+    }
+    .chip{
+      border-radius: 999px;
+      padding: 9px 10px;
+      border: 1px solid rgba(43,28,18,0.14);
+      background: rgba(255,255,255,0.20);
+      color: var(--ink);
+      font-size: 13px;
+      cursor:pointer;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+    }
+    .chip:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.32);
+      border-color: rgba(43,28,18,0.24);
+    }
+    .chip.selected{
+      background: linear-gradient(135deg, rgba(106,31,42,0.18), rgba(139,107,46,0.15));
+      border-color: rgba(106,31,42,0.30);
+    }
+
+    .answer-box{
+      margin-top: 12px;
+      display:grid;
+      gap: 10px;
+    }
+
+    .input-row{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    input[type="text"], textarea{
+      width: 100%;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(43,28,18,0.18);
+      background: rgba(255,255,255,0.24);
+      color: var(--ink);
+      outline: none;
+      font-size: 14px;
+    }
+    textarea{ min-height: 100px; resize: vertical; }
+
+    .small-btn{
+      border-radius: 14px;
+      padding: 11px 12px;
+      border: 1px solid rgba(43,28,18,0.18);
+      background: rgba(255,255,255,0.22);
+      cursor:pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      font-size: 14px;
+      color: var(--ink);
+      display:inline-flex;
+      align-items:center;
+      gap: 10px;
+      white-space: nowrap;
+    }
+    .small-btn:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,0.34);
+      border-color: rgba(43,28,18,0.28);
+    }
+
+    .result{
+      padding: 12px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(43,28,18,0.14);
+      background: rgba(255,255,255,0.16);
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 14px;
+      min-height: 54px;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+    .result strong{ color: var(--ink); font-family: var(--serif); }
+
+    /* Case file lock */
+    .case{
+      border-radius: 22px;
+      border: 1px solid rgba(43,28,18,0.18);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.20), rgba(255,255,255,0.10));
+      padding: 14px;
+      position: relative;
+      overflow:hidden;
+    }
+
+    .case::after{
+      content:"";
+      position:absolute;
+      left:-40px;
+      top:-40px;
+      width: 160px;
+      height: 160px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(139,107,46,0.22), transparent 60%);
+      opacity: .8;
+      pointer-events:none;
+    }
+
+    .case h3{
+      margin:0 0 6px;
+      font-family: var(--serif);
+      font-size: 18px;
+      position: relative;
+      z-index:2;
+    }
+
+    .case p{
+      position: relative;
+      z-index:2;
+      margin:0 0 10px;
+      color: var(--muted);
+      line-height:1.9;
+      font-size: 14px;
+    }
+
+    .lock-row{
+      position: relative;
+      z-index:2;
+      display:grid;
+      gap: 10px;
+    }
+
+    .case-controls{
+      display:flex;
+      gap: 10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .status-pill{
+      border-radius: 999px;
+      padding: 10px 12px;
+      border: 1px solid rgba(43,28,18,0.16);
+      background: rgba(255,255,255,0.18);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .locked{
+      border-color: rgba(106,31,42,0.25);
+      color: var(--accent);
+    }
+    .unlocked{
+      border-color: rgba(139,107,46,0.30);
+      color: var(--accent2);
+    }
+
+    .case-body{
+      margin-top: 10px;
+      border-top: 1px solid rgba(43,28,18,0.10);
+      padding-top: 12px;
+      color: var(--muted);
+      line-height: 1.95;
+      font-size: 14px;
+      display:none;
+    }
+    .case-body.show{ display:block; }
+
+    /* Quiz */
+    .quiz{
+      margin-top: 12px;
+      border-radius: 20px;
+      border: 1px dashed rgba(43,28,18,0.24);
+      background: rgba(255,255,255,0.14);
+      padding: 12px;
+      position: relative;
+      z-index:2;
+    }
+
+    .quiz h4{
+      margin: 0 0 10px;
+      font-family: var(--serif);
+      font-size: 16px;
+    }
+
+    .q{
+      padding: 10px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(43,28,18,0.12);
+      background: rgba(255,255,255,0.18);
+      margin-top: 10px;
+    }
+
+    .q label{
+      display:block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .answers{
+      display:grid;
+      gap: 8px;
+    }
+    .answers label{
+      display:flex;
+      gap: 10px;
+      align-items:center;
+      cursor:pointer;
+      margin:0;
+    }
+    input[type="radio"]{ accent-color: var(--accent); transform: translateY(1px); }
+
+    /* Footer */
+    footer{
+      padding: 30px 0 50px;
+      color: var(--muted);
+      text-align:center;
+    }
+    .footer-card{
+      border-radius: var(--radius2);
+      border: 1px solid rgba(43,28,18,0.14);
+      background: rgba(255,255,255,0.18);
+      box-shadow: 0 22px 70px var(--shadow);
+      padding: 16px;
+    }
+    .footer-card strong{ color: var(--ink); font-family: var(--serif); }
+
+    /* Reduce motion */
+    @media (prefers-reduced-motion: reduce){
+      *{ animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="texture"></div>
+  <div class="vignette"></div>
+
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="brand" aria-label="برند سایت">
+          <div class="brand-mark" aria-hidden="true"></div>
+          <div class="brand-title">
+            <div class="name">نغمه‌های قطار شرق</div>
+            <div class="school">
+              <span style="font-size:13px; color:var(--muted);">
+                اعضا: آوا احمدی | نفس رضایی | یاسمین آقاخانی | ستایش امینی | ویانا ذوالعی | بهار صابری
+              </span>
+              <br>
+              <span style="font-size:12px; color:var(--muted); margin-top:3px; display:block;">
+                دبیرستان الغدیر • تسهیلگر: یاسمین آقاخانی
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <nav aria-label="ناوبری">
+          <ul>
+            <li><a class="nav-link" href="#book">درباره کتاب</a></li>
+            <li><a class="nav-link" href="#mystery">سرنخ‌ها و بازی</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="hero-title">
+            <div class="kicker">
+              <span class="icon" aria-hidden="true">🕵️‍♀️</span>
+              <span>سفر ما از صفحه‌های کتاب آغاز می‌شود…</span>
+            </div>
+            <h1>نغمه‌های قطار شرق</h1>
+            <p class="tagline">
+              به جمع کتاب‌خوان‌ها خوش آمدید. اینجا هر نشست، یک پرونده است:
+              از زمزمه‌ی تعلیق گرفته تا رمزهای ریزِ روایت—همه در امتداد ریل‌های
+              <span style="font-family:var(--serif); font-weight:700;">قتل در قطار سریع‌السیر شرق</span>.
+            </p>
+
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#book">
+                <span class="icon" aria-hidden="true">📜</span>
+                کاوش در داستان
+              </a>
+              <a class="btn" href="#mystery">
+                <span class="icon" aria-hidden="true">🔎</span>
+                سرنخ‌ها را پیدا کن
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="header-ornament" aria-label="پوستر کلاسیک بدون تصویر">
+          <h3 class="ornament-title">قطار سریع‌السیر شرق</h3>
+          <p class="ornament-sub">
+            کتاب قتل در قطار سریع‌السیر شرق
+            سایت مخصوص گروه نغمه‌های قطار شرق
+          </p>
+
+          <div class="ornament-scene">
+            <div class="lamp" aria-hidden="true"></div>
+
+            <div class="steam" aria-hidden="true">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M30 85c10-18-6-28 3-44 9-16 27-14 28 4" stroke="#6a1f2a" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+                <path d="M56 94c8-16-7-24 0-38 8-14 23-12 24 3" stroke="#8b6b2e" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+                <path d="M78 90c6-14-7-22-1-34 7-13 20-10 21 4" stroke="#2b1c12" stroke-width="2.5" stroke-linecap="round" opacity="0.6"/>
+              </svg>
+            </div>
+
+            <div class="train" aria-hidden="true">
+              <svg viewBox="0 0 900 160" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="g1" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#6a1f2a" stop-opacity="0.25"/>
+                    <stop offset="1" stop-color="#8b6b2e" stop-opacity="0.18"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- body -->
+                <path d="M80 100 C120 70, 240 52, 380 52 H720
+                         C770 52, 812 62, 840 78
+                         L840 115
+                         C840 130, 830 140, 814 140 H110
+                         C92 140, 80 128, 80 115 Z"
+                      fill="url(#g1)" stroke="rgba(43,28,18,0.25)" stroke-width="2"/>
+
+                <!-- windows -->
+                <g opacity="0.85" fill="none" stroke="rgba(43,28,18,0.35)" stroke-width="2">
+                  <rect x="175" y="78" width="70" height="36" rx="8"/>
+                  <rect x="260" y="72" width="70" height="42" rx="8"/>
+                  <rect x="345" y="70" width="70" height="44" rx="8"/>
+                  <rect x="430" y="70" width="70" height="44" rx="8"/>
+                  <rect x="515" y="72" width="70" height="42" rx="8"/>
+                  <rect x="600" y="78" width="70" height="36" rx="8"/>
+                </g>
+
+                <!-- wheels -->
+                <g>
+                  <circle cx="200" cy="132" r="16" fill="rgba(43,28,18,0.12)" stroke="rgba(43,28,18,0.35)" stroke-width="2"/>
+                  <circle cx="300" cy="132" r="16" fill="rgba(43,28,18,0.12)" stroke="rgba(43,28,18,0.35)" stroke-width="2"/>
+                  <circle cx="620" cy="132" r="16" fill="rgba(43,28,18,0.12)" stroke="rgba(43,28,18,0.35)" stroke-width="2"/>
+                  <circle cx="720" cy="132" r="16" fill="rgba(43,28,18,0.12)" stroke="rgba(43,28,18,0.35)" stroke-width="2"/>
+                </g>
+
+                <!-- track line -->
+                <path d="M60 146 C210 124, 360 124, 520 128 C660 132, 740 140, 860 146"
+                      stroke="rgba(43,28,18,0.20)" stroke-width="3" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <!-- درباره کتاب -->
+    <section id="book" class="section section-card" aria-label="درباره کتاب">
+      <div class="section-head">
+        <div>
+          <h2>درباره کتاب</h2>
+          <p>
+            <span style="font-family:var(--serif); font-weight:700;">قتل در قطار سریع‌السیر شرق</span>
+            (Murder on the Orient Express) — معرفی بدون اسپویل، با تمرکز بر فضا و روش روایت.
+          </p>
+        </div>
+        <div class="badge">
+          <span class="icon" aria-hidden="true">🚆</span>
+          <div><strong>اورینت اکسپرس</strong></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="paper-note">
+          <h3>خلاصه‌ی داستان (بدون لو دادن)</h3>
+          <p>
+            در یک سفر طولانی، قطار با اتفاقی غیرمنتظره روبه‌رو می‌شود.
+            وقتی یک قتل رخ می‌دهد، سؤالات یکی پس از دیگری بالا می‌گیرند:
+            چه کسی توانِ دست زدن به این راز را داشته است؟
+            چه نشانه‌هایی در میان سکوت واگن‌ها پنهان مانده‌اند؟
+            و مهم‌تر از همه: هر آدمی از زاویه‌ی خودش حقیقت را روایت می‌کند.
+          </p>
+        </div>
+
+        <div class="paper-note">
+          <h3>زمان و فضا</h3>
+          <p>
+            داستان در دلِ یک مسیر دور و پر رمز و راز روایت می‌شود؛ جایی که سرعتِ قطار،
+            محدودیتِ زمان، و فضای بسته‌ی واگن‌ها همه با هم تنش می‌سازند.
+            تعلیق از «جزئیات» شروع می‌شود و به «برداشت‌ها» می‌رسد.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:14px;">
+        <div class="paper-note">
+          <h3>نکات جذاب درباره روایت آگاتا کریستی</h3>
+          <ul>
+            <li>ساختار معمایی با تمرکز بر نشانه‌ها (نه فقط هیجان).</li>
+            <li>مظنون‌ها به شکل دقیق و چندلایه معرفی می‌شوند.</li>
+            <li>فضاسازی به گونه‌ای است که «قطار» هم شخصیتِ پنهان داستان می‌شود.</li>
+            <li>بدون اسپویل: راز در چینش اطلاعات است، نه در نتیجه.</li>
+          </ul>
+        </div>
+
+        <div class="paper-note">
+          <h3>طراحی بصری (بدون عکس و ویدئو)</h3>
+          <p>
+            گروه نغمه‌های قطار شرق امیدوار است که از طراحی سایت خوشتان بیاد
+            <br><br>
+            <strong style="font-family:var(--serif);">ترکیب کلاسیک، حس رازآلود، الهام از نوآر با رنگ‌های گرم</strong>.
+            <br>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- سرنخ‌ها و بازی -->
+    <section id="mystery" class="section section-card" aria-label="سرنخ‌ها و بازی">
+      <div class="section-head">
+        <div>
+          <h2>سرنخ‌ها و بازی</h2>
+          <p>
+            یک معمای کوچک متنی + چند سؤال تستی + رمز ساده برای باز کردن «پرونده قتل».
+            (این بخش تعاملی است و با جاوااسکریپت کار می‌کند.)
+          </p>
+        </div>
+        <div class="badge">
+          <span class="icon" aria-hidden="true">🗂️</span>
+          <div><strong>پرونده</strong></div>
+        </div>
+      </div>
+
+      <div class="mystery-wrap">
+        <!-- Clue -->
+        <div class="clue-box">
+          <div class="clue-top">
+            <div>
+              <h3>معمای «Find the clue»</h3>
+              <p class="hint">به صورت یک جمله‌ی درست، سرنخ را کنار هم بچین.</p>
+            </div>
+            <div class="status-pill" title="حالت فعالیت">مرحله ۱</div>
+          </div>
+
+          <div class="clue-question">
+            کلمات زیر را به ترتیب درست انتخاب کن تا جمله‌ی سرنخ ساخته شود.
+            سپس در کادر جواب، همان جمله را تایپ کن یا تأیید بزن.
+          </div>
+
+          <div class="clue-chips" aria-label="کلمات معما">
+            <div class="chip" data-word="در">در</div>
+            <div class="chip" data-word="قطار">قطار</div>
+            <div class="chip" data-word="به دنبال">به دنبال</div>
+            <div class="chip" data-word="نشانه‌ایم">نشانه‌ایم</div>
+          </div>
+
+          <div class="answer-box">
+            <div class="input-row">
+              <input id="clueInput" type="text" placeholder="مثال: در قطار به دنبال نشانه‌ایم" />
+              <button class="small-btn" id="checkClue" type="button">
+                <span class="icon" aria-hidden="true">✅</span>
+                بررسی
+              </button>
+              <button class="small-btn" id="clearClue" type="button">
+                <span class="icon" aria-hidden="true">🧹</span>
+                پاک‌کردن
+              </button>
+            </div>
+
+            <div class="result" id="clueResult" role="status" aria-live="polite">
+              <span class="icon" aria-hidden="true">🕯️</span>
+              <span>هنوز بررسی نشده. جمله را بسازید یا تایپ کنید.</span>
+            </div>
+          </div>
+
+          <!-- Quiz -->
+          <div class="quiz">
+            <h4>چند سؤال تستی (سریع و بی‌اسپویل)</h4>
+
+            <form id="quizForm">
+              <div class="q">
+                <label>۱) آگاتا کریستی بیشتر به چه چیزی معروف است؟</label>
+                <div class="answers">
+                  <label><input type="radio" name="q1" value="معمایی">معمایی و داستان‌های کارآگاهی</label>
+                  <label><input type="radio" name="q1" value="تخیلی">داستان‌های تخیلی و فضایی</label>
+                  <label><input type="radio" name="q1" value="رمانتیک">رمان‌های صرفاً عاشقانه</label>
+                </div>
+              </div>
+
+              <div class="q">
+                <label>۲) «اورینت اکسپرس» در این داستان چه نقشی دارد؟</label>
+                <div class="answers">
+                  <label><input type="radio" name="q2" value="فضا">محیط و فضای کلیدی روایت</label>
+                  <label><input type="radio" name="q2" value="صحنه‌بندی">فقط یک پس‌زمینه بی‌اهمیت</label>
+                  <label><input type="radio" name="q2" value="خلاصه">صرفاً برای خلاصه کردن فصل‌ها</label>
+                </div>
+              </div>
+
+              <div class="q">
+                <label>۳) بهترین راه حل معما در این سبک چیست؟</label>
+                <div class="answers">
+                  <label><input type="radio" name="q3" value="نشانه‌ها">توجه به نشانه‌ها و جزئیات</label>
+                  <label><input type="radio" name="q3" value="شانس">اتفاق و شانس</label>
+                  <label><input type="radio" name="q3" value="حدس سریع">حدس سریع بدون متن</label>
+                </div>
+              </div>
+
+              <div class="case-controls" style="margin-top:10px;">
+                <button class="small-btn" type="button" id="gradeQuiz">
+                  <span class="icon" aria-hidden="true">🧠</span>
+                  تصحیح آزمون
+                </button>
+                <div class="status-pill" id="quizStatus">امتیاز: —</div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Case file -->
+        <div class="case">
+          <h3>باز کردن پرونده قتل</h3>
+          <p>
+            این یک رمز ساده است تا حس «پرونده کارآگاهی» را داشته باشید.
+            <br>
+            رمز مربوط به کتاب است
+            <strong style="font-family:var(--serif);">امتحان کنید</strong>
+          </p>
+
+          <div class="lock-row">
+            <div class="input-row">
+              <input id="caseInput" type="text" placeholder="رمز پرونده را وارد کنید" />
+              <button class="small-btn" id="openCase" type="button">
+                <span class="icon" aria-hidden="true">🔓</span>
+                باز کردن
+              </button>
+              <button class="small-btn" id="resetCase" type="button">
+                <span class="icon" aria-hidden="true">🔒</span>
+                ریست
+              </button>
+            </div>
+
+            <div class="result" id="caseResult" role="status" aria-live="polite">
+              <span class="icon" aria-hidden="true">🗝️</span>
+              <span>پرونده بسته است. رمز را امتحان کنید.</span>
+            </div>
+
+            <div id="caseBody" class="case-body">
+              <strong style="font-family:var(--serif);">پرونده باز شد.</strong>
+              <br><br>
+              نشانه‌ی نهایی (بدون اسپویل):
+              <br>
+              <span style="display:block; margin-top:6px;">
+                «وقتی قطار حرکت نمی‌کند، توجه ما بیشتر به جزئیاتِ کنارِ راه می‌رود:
+                سرنخ‌ها در سکوت‌های کوتاه و انتخاب کلمات پنهان می‌شوند.»
+              </span>
+              <div style="margin-top:10px;">
+                پیشنهاد برای جلسه بعد:
+                <ul style="margin:8px 0 0; padding:0 18px 0 0; color:var(--muted); line-height:1.95;">
+                  <li>هر نفر یک نشانه‌ی ریز از متن انتخاب کند و درباره چرایی‌اش حرف بزند.</li>
+                  <li>به جای حدس جواب، درباره روش رسیدن به جواب گفت‌وگو کنید.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-card">
+        ساخته‌شده برای گروه <strong>نغمه‌های قطار شرق</strong> • باشگاه کتابخوانی 
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // --- Mystery: clue chips ---
+    const chips = Array.from(document.querySelectorAll('.chip'));
+    const clueInput = document.getElementById('clueInput');
+    const checkClue = document.getElementById('checkClue');
+    const clearClue = document.getElementById('clearClue');
+    const clueResult = document.getElementById('clueResult');
+
+    // Expected sentence:
+    const expectedClue = "در قطار به دنبال نشانه‌ایم";
+
+    let selected = [];
+
+    function updateSelectedText(){
+      const orderedWords = chips
+        .filter(c => c.classList.contains('selected'))
+        .map(c => c.getAttribute('data-word'));
+
+      const sentence = selected.join(' ');
+      clueInput.value = sentence.replace(/\s+/g,' ').trim();
+    }
+
+    chips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        const word = chip.getAttribute('data-word');
+        const already = chip.classList.contains('selected');
+
+        if (already){
+          chip.classList.remove('selected');
+          selected = selected.filter(w => w !== word);
+        } else {
+          chip.classList.add('selected');
+          selected.push(word);
+        }
+        updateSelectedText();
+      });
+    });
+
+    clearClue.addEventListener('click', () => {
+      selected = [];
+      chips.forEach(c => c.classList.remove('selected'));
+      clueInput.value = "";
+      clueResult.innerHTML = `<span class="icon" aria-hidden="true">🕯️</span><span>هنوز بررسی نشده. جمله را بسازید یا تایپ کنید.</span>`;
+    });
+
+    checkClue.addEventListener('click', () => {
+      const val = (clueInput.value || "").trim().replace(/\s+/g,' ');
+      if (!val){
+        clueResult.innerHTML = `<span class="icon" aria-hidden="true">🕯️</span><span>لطفاً ابتدا جمله را وارد/ساخت کنید.</span>`;
+        return;
+      }
+      if (val === expectedClue){
+        clueResult.innerHTML = `<span class="icon" aria-hidden="true">✅</span><span><strong>درست است!</strong> حالا پرونده را هم باز کنید.</span>`;
+      } else {
+        clueResult.innerHTML = `<span class="icon" aria-hidden="true">🕵️‍♀️</span><span>نزدیک هستید… جمله را چک کنید. (پیشنهاد: از «در قطار به دنبال نشانه‌ایم» استفاده کنید.)</span>`;
+      }
+    });
+
+    // --- Case file lock ---
+    const caseInput = document.getElementById('caseInput');
+    const openCase = document.getElementById('openCase');
+    const resetCase = document.getElementById('resetCase');
+    const caseResult = document.getElementById('caseResult');
+    const caseBody = document.getElementById('caseBody');
+
+    const secret = "قطار شرق"; // رمز بازی
+
+    function setLocked(isUnlocked){
+      if (isUnlocked){
+        caseResult.innerHTML = `<span class="icon" aria-hidden="true">🔓</span><span><strong>پرونده باز شد.</strong> وارد جزئیات شوید.</span>`;
+        caseBody.classList.add('show');
+      } else {
+        caseResult.innerHTML = `<span class="icon" aria-hidden="true">🔒</span><span>پرونده بسته است. رمز را امتحان کنید.</span>`;
+        caseBody.classList.remove('show');
+      }
+    }
+
+    openCase.addEventListener('click', () => {
+      const v = (caseInput.value || "").trim();
+      if (v.toLowerCase() === secret.toLowerCase()){ // Case-insensitive comparison
+        setLocked(true);
+      } else {
+        setLocked(false);
+        caseResult.innerHTML = `<span class="icon" aria-hidden="true">🗝️</span><span>رمز اشتباه است. دوباره امتحان کنید.</span>`;
+      }
+    });
+
+    resetCase.addEventListener('click', () => {
+      caseInput.value = "";
+      setLocked(false);
+    });
+
+    // --- Quiz grading ---
+    const quizForm = document.getElementById('quizForm');
+    const gradeQuiz = document.getElementById('gradeQuiz');
+    const quizStatus = document.getElementById('quizStatus');
+
+    const answers = { q1: "معمایی", q2: "فضا", q3: "نشانه‌ها" };
+
+    function getSelected(name){
+      const r = quizForm.querySelector(`input[name="${name}"]:checked`);
+      return r ? r.value : null;
+    }
+
+    gradeQuiz.addEventListener('click', () => {
+      let score = 0;
+      let total = 3;
+
+      const q1 = getSelected('q1');
+      const q2 = getSelected('q2');
+      const q3 = getSelected('q3');
+
+      if (!q1 || !q2 || !q3){
+        quizStatus.textContent = "لطفاً به هر ۳ سؤال پاسخ دهید.";
+        quizStatus.classList.remove('unlocked');
+        quizStatus.classList.add('locked');
+        return;
+      }
+
+      if (q1 === answers.q1) score++;
+      if (q2 === answers.q2) score++;
+      if (q3 === answers.q3) score++;
+
+      quizStatus.textContent = `امتیاز: ${score}/${total}`;
+      quizStatus.classList.remove('locked');
+
+      if (score === 3){
+        quizStatus.classList.add('unlocked');
+      } else {
+        quizStatus.classList.add('locked');
+      }
+    });
+  </script>
+</body>
+</html>
